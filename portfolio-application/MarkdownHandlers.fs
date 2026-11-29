@@ -72,7 +72,7 @@ let private markdownFileHandler
         match includedPostLinks with
         | NoPostLinks -> htmlContentsFromFile
         | LimitedPostLinks(count) ->
-            [ htmlContentsFromFile; postListHtml postMarkdownRoot <| Some count ]
+            [ htmlContentsFromFile; postListHtml postMarkdownRoot <| Some count ; "<p>Older posts can be found <a href=\"/posts\">here</a></p>" ]
             |> String.concat "\n"
         | AllPostLinks ->
             [ htmlContentsFromFile; postListHtml postMarkdownRoot None ]
