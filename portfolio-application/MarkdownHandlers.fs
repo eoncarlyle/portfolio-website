@@ -53,12 +53,19 @@ let private markdownFileHandler
     : HttpHandler =
 
     let postListHtml postMarkdownRoot maybeLimit =
-        let postLinkList =
-            match maybeLimit with
-            | Some(limit) -> postLinksFromYamlHeaders postMarkdownRoot |> Array.truncate limit
-            | _ -> postLinksFromYamlHeaders postMarkdownRoot
+        let allPostLinks = postLinksFromYamlHeaders postMarkdownRoot
 
-        String.Join("\n", Array.concat [ [| "<ul>" |]; postLinkList; [| "</ul>" |] ])
+        let getDomNode additional items =
+            let domNodes =
+                Array.concat [| [| "<ul>" |]; items; [| "</ul>" |]; Option.defaultValue [||] additional |]
+            String.Join("\n", domNodes)
+
+        match maybeLimit with
+        | Some(limit) ->
+            let additional =
+                Some [| $"<nav class=\"post-list-more\"><a href=\"/posts\">All Posts →</a></nav>" |]
+            Array.truncate limit allPostLinks |> getDomNode additional
+        | _ -> getDomNode None allPostLinks
 
     let getHtmlContents () =
         let htmlContentsFromFile =
