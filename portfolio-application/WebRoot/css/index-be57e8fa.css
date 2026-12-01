@@ -106,6 +106,15 @@ html {
     min-width: 0;
 }
 
+.post-list-more {
+    margin-top: 0.75rem;
+    font-size: 1.1em;
+}
+
+.post-list-more a {
+    color: var(--color4);
+}
+
 @media (min-width: 1140px) {
     .page {
         max-width: calc(160px + 3rem + var(--max-width));
