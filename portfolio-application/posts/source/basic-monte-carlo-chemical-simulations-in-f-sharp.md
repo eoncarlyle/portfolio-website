@@ -5,110 +5,115 @@ date: 2026.12.15
 
 # Basic Monte Carlo Chemical Simulations in F#
 
-For much of my chemical engineering undergrad studies at the University of
-Minnesota, I had it in my head that pursuing a Ph.D. after graduation was the
-right path for me. In retrospect I never had that great of a justification for
-how a doctoral program would be a good use of my mid-to-late twenties, but
-nevertheless in my sophomore year I was looking for undergraduate research
-experience to build a resume for grad school. I was enjoying my first
-thermodynamics class [^chem-4501], so I started talking with professors in a
-similar research area to what I was learning about. Eventually [Professor
-Siepmann decided to take a flyer on me so I joined his
-[computational
-thermodynamics research laboratory](https://siepmann.chem.umn.edu/) in April of
-2018.
+While studying for an undergrad degree in chemical engineering, I seriously
+thought about continuing on to a Ph.D. In retrospect I never had a great
+argument for why a doctoral program would be the best use of my mid-to-late
+twenties, but in my sophomore year I was looking for the research experience I
+needed to build a graduate school resume. I enjoyed thermodynamics[^chem-4501], so I
+started talking to professors at my university who were doing research in the
+field. Eventually Professor Siepmann took a flyer on me, so I joined his
+computational thermodynamics [research
+laboratory](https://siepmann.chem.umn.edu/) in April of 2018.
 
-I knew very little about computing before joining that lab, and it was something
+I knew very little about computing before joining the lab, and it was something
 of a 'baby bird pushed out of the nest' experience. My first text editor was
-Vim, and submitting simulation jobs to remote servers meant I wasted a lot of
-time on armature shell scripting mistakes that crashed my simulations. But the
-computing part of the experience had a pretty tight feedback loop; it felt like
-magic to make boring, reproducible scripts for launching simulations and
-analysing their results once they were ready. This was very different from
-learning programming from a class, because much of what I learned was motivated
-by "how can I make this faster and more reliable" or "why have the last 5 things
-I've done to prevent this error not worked"
+Vim, the main simulation program would segfault if you gave it a bad
+configuration, and I burned a lot of simulation time with amateur shell
+scripting mistakes. But the computing part of the experience had a pretty tight
+feedback loop, and this was very different from learning programming from a
+class. Much of what I learned was motivated by "how can I make this
+faster and more reliable" or "why have the last 5 things I've done to prevent
+this error not worked". Going from a manual, one-off process handling results in
+Excel to robust analysis scripts that worked automatically felt magical. 
 
-In computational chemistry, the computing is a means to get novel research
-results. But the longer I was in the lab, the more the means resonated with me
-at the expense of the ends, and I guess that is why I ended up in the software
-world. But I owe my start in computing to the Siepmann lab so I have some
-nostalgia for computational chemistry. Sergey Tihon's
-[2026 F# Advent Calendar](https://sergeytihon.com/2026/10/25/f-advent-calendar-in-english-2026/)
+In computational chemistry, computing just is a means to get research results.
+But the longer I was in the lab, the more I enjoyed the computing and the less I
+enjoyed the actual science. This is in part why I ended up in the software
+world. But I wouldn't have career that I do without the Siepmann lab, so I have
+real nostalgia for my time in computational chemistry. Sergey Tihon's [2026 F#
+Advent
+Calendar](https://sergeytihon.com/2026/10/25/f-advent-calendar-in-english-2026/)
 was a great excuse to walk down memory lane and implement a basic chemical
-simulation in the language, which I've done in
+simulation in my beloved F#, which I've done in
 [this](https://github.com/eoncarlyle/fsharp-advent-2026) repository.
 
 ## Brief Detour into Chemical Simulation Theory
 
-Before getting into the software engineering that is more relevant to the F#
-Advent Calendar audience, a little bit of background on Monte Carlo chemical
-simulations may help even if you can't do this topic justice in a few
-paragraphs.[^caveats]
-
-Chemical simulations allow us to learn things about molecules that would be
-nearly impossible to observe experimentally: these simulations can show precise
-molecular movements and positions which can answer important questions like 'why
-how does this therapeutically relevant compound bind to this protein' or 'why is
-one solvent dramatically better at extracting out biofuel as compared to a
-similar one'.
+Before I talk about my program, we need some background on Monte Carlo chemical
+simulations; this comes with the caveat that I can't do this topic justice in a few
+paragraphs.[^caveats] Chemical simulations allow us to learn things about
+molecules that would be nearly impossible to observe experimentally: simulations
+can show molecular movements and positions that answer important questions like
+'why does this drug compound bind to this protein' or 'why is one solvent better
+than another at extracting biofuel'.
 
 In order to carry out a simulation with multiple molecules we need to have a
-model for how molecules interact with one another. A simple model for this is
-the Lennard-Jones potential, which is a pretty reliable model for monatomic
-gases near room temperature and pressure:
+model for how they interact with one another. A simple model for this is
+the Lennard-Jones potential, which is pretty accurate for monatomic gases near
+room temperature and pressure:
 
 <figure> <img src="/images/lennard-jones-equation.svg" alt="Equation of the
 Lennard-Jones Potential, V_LJ(r) = 4ε[(σ/r)^12−(σ/r)^6]" style="max-width: 40%;"
 /> <figcaption class="caption"> Lennard-Jones Intermolecular potential
 </figcaption> </figure>
 
-_r_ is the distance between molecules, where _ε_ and  _σ_ are constants for a
-particular molecule discovered experimentally. For Argon gas _ε_ is roughly
+In the equation above, _r_ is the distance between molecules, while _ε_ and  _σ_
+are constants that are discovered experimentally. For Argon gas _ε_ is roughly
 0.103 eV and _σ_ is 0.34 nm. Referencing the plot below, at distances greater
 than _σ_ the value of _V_<sub>LJ</sub> is negative so there is attraction
 between the molecules, but it tapers off to zero at large distances. But if
-molecules are closer to each other than _σ_ they repel each other. While this
+molecules are closer to each other than _σ_ they repel each other. While the 
 Lennard-Jones potential is an empirical observation, it accurately reflects how
-molecules attract each other weakly at a distance and repel strongly when close
-together with a sweet spot in the middle. For more complicated molecules than
-monatomic gasses is isn't a very good model, but I picked Argon for its
-simplicity in my simulation.
+molecules attract each other weakly at a distance, repel strongly when close
+together, and have a sweet spot in the middle. Because I wanted to simulate
+Argon gas near room temperature and pressure, Lennard-Jones was the
+intermolecular potential I chose in the simulation.
 
 <figure> <img src="/images/lennard-jones-potential.svg" alt="Diagram of the
 Lennard-Jones potential" style="max-width: 75%;" /> <figcaption class="caption">
 Diagram of the Lennard-Jones potential </figcaption> </figure>
 
-So once you have an intermolecular potential, how do you use it? In 1953 four
-scientists at the Los Alamos National Laboratory were the first to use the Monte
-Carlo integration method for molecular simulations in their seminal _Equation of State Calculations by Fast Computing Machines_.[^teller] The method goes like this:[^md]
-1) Arrange your molecules as coordinates in space.
-2) Use an intermolecular potential model to calculate the energy state that
-you're looking at by counting up all of the pairwise interactions between the
-molecules that you're simulating.
-3) Randomly pick one molecule and move it in a random direction.
-4) If the new energy configuration is lower than the old configuration, keep the
-new position. If the old energy is _higher_, then generate a random number
-between 0 and 1. Then calculate -Δ<i>E</i>/<i>k</i><sub>B</sub><i>T</i> then raise _e_ by that power. If that value is _larger_ than the random number just created, then accept
-the new position.
-5) Repeat steps 3 and 4
+But once you have an intermolecular potential, how do you use it? In 1953 four
+scientists at the Los Alamos National Laboratory were the first to use Monte
+Carlo integration in molecular simulations. They published their work as the
+seminal paper _Equation of State Calculations by Fast Computing Machines_,
+commonly referred to as the Metropolis paper.[^teller] The method goes like
+this:[^md]
 
-In _e_<sup>Δ<i>E</i>/<i>k</i><sub>B</sub><i>T</i></sup>, Δ<i>E</i> is the energy
+1) Arrange your molecules as coordinates in space. 
+
+2) Use an intermolecular potential to calculate the energy of the molecular
+arrangement by counting up all of the interactions between the simulated
+molecules.
+
+3) Randomly pick one molecule and move it in a random direction.
+
+4) If the new energy configuration is lower than the old configuration, keep the
+new position. If the new energy is higher, generate a random number
+between 0 and 1. Then calculate -Δ<i>E</i>/<i>k</i><sub>B</sub><i>T</i> then
+raise _e_ by that power. If that value is _larger_ than the random number just
+created, accept the new position. Otherwise keep the old position.
+
+5) Repeat steps 3 and 4.
+
+In _e_<sup>-Δ<i>E</i>/<i>k</i><sub>B</sub><i>T</i></sup>, Δ<i>E</i> is the energy
 change, <i>k</i><sub>B</sub> is the Boltzmann constant, and _T_ is the absolute
 temperature in Kelvin. This is a reflection of the Boltzmann distribution, which
 states that the probability that a system is in state _i_ is proportional to _e_<sup>-<i>E<sub>i</sub></i>/<i>k</i><sub>B</sub><i>T</i></sup> where <i>E<sub>i</sub></i> is the energy configuration of state _i_.
 
-The last piece of simulation theory we need to talk about is how to simulate a
-bulk fluid. A basketball contains roughly 10<sup>23</sup> gas molecules which
+Together step 3 and 4 constitute a Monte Carlo move, specifically a
+_translation_ move because the program attempts to physically translate a
+molecule through space. While the Metropolis paper only implemented
+translational moves, later research implemented volume moves where the program
+attempts to change the volume that is simulated.[^volume-moves]
+
+The last piece of simulation theory to address is how bulk material is
+simulated. A basketball contains roughly 10<sup>23</sup> gas molecules which
 would take a ridiculous amount of computing power to simulate. The trick that
-computational chemists use is to only simulate a few hundred molecules in a box,
-but allow molecules at the edge of the box to 'feel' molecules on the other side
-of the box. So if the box was 7nm long with a molecule at (0,0) and a molecule
-at (9,9), the intermolecular potential would be calculated not as if they were
-√(2×9<sup>2</sup>) nm away from each other, but rather 1 nm away: we act
-as if there is a repeated image of the simulation box corner-to-corner such that
-a (0, 0) is adjacent to the (9, 9). And while I've used two dimensions here,
-this generalises to three dimensions.
+computational chemists use to accurately represent bulk material is by
+simulating only a few hundred molecules in a box, but allow molecules close to
+the edge to box to feel those on the other side. This is best shown with a
+diagram:
 
 <figure> <img src="/images/periodic-boundary-conditions.svg" alt="Diagram
 showing a grid of the same two-dimensional box repeated in space. There are
@@ -117,46 +122,52 @@ shown as interacting with one another." style="max-width: 50%;" /> <figcaption
 class="caption"> Diagram of the periodic boundary condition</figcaption>
 </figure>
 
-The periodic boundary condition does put a ceiling on how far away you can
-calculate pairwise interactions with, because otherwise a molecule would 'feel'
-itself and then you wouldn't know which direction it was supposed to go. This
-can be compensated for with tail corrections, but I've written too much about
-simulation theory at this point to get into that.
+So if the simulation box was 10 nm by 10 nm with a molecule at (0,0) and a molecule
+at (9,9), the intermolecular potential would be calculated not as if they were
+√(2×9<sup>2</sup>) nm apart, but rather 1 nm: we act as if there is a repeated
+image of the simulation box corner-to-corner such that a (0, 0) is adjacent to
+the (9, 9). And while I've used two dimensions here, this generalises to three
+dimensions. The periodic boundary condition puts a ceiling on how far away you
+can model intermolecular interactions, because otherwise a molecule would 'feel'
+itself which isn't very accurate. This can be compensated for with tail
+corrections, but this section is already too long to get into that.
 
 What I have been working on for the last few weeks is a simulation of Argon gas
 where the temperature, pressure, and number of molecules are fixed in a given
-simulation.[^volume-moves] Because the size of the simulation box is allowed to
-change, I can compare the volume of the simulation box against the very reliable
-thermodynamic data we have on Argon. There are still some quirks to work out but
-so far my simulation volumes are pretty close to the real-world values.
+simulation. Because volume moves change the size of the simulation box, I can
+compare the average simulation volume against the very reliable experimental
+data we have for Argon gas. The program isn't yet able to reproduce the
+experimental data but I don't think it is far off.
 
 ## Software commentary
 
 With the science out of the way, let's turn our attention to the software
 engineering. F# isn't a natural choice for Monte Carlo chemical simulations
-because they are CPU bound operations. While simulations need to carry out file
-I/O to display intermediate or final results, this is a small fraction of the
-simulation's wall clock time. The amount of memory required to run these
-simulations is also known once they begin: at the start of the simulation you
-can load the relevant molecular positions and parameters into an array and just
-make in-place changes from there. Perhaps you'll want a data structure to
-populate simulation results and statistics, but because the number of simulation
-cycles is fixed, this too is knowable from the start. While garbage collection
-is helpful for interactive programs that cannot predict how much memory they
-will need, GC pauses just slow the program down here. Owing to their age,
-Fortran is a pretty common choice of language for Monte Carlo chemical
-simulations, and heap allocation wasn't possible in the langauge until 1991
-which was a full 38 years after the Rosenbluth paper.
+because they are CPU bound; simulations use file I/O to display intermediate or
+final results, but this is a small fraction of the simulation's wall clock time.
+The hardware portability benefits of a runtime like the JVM or CLR aren't
+relevant, because the hardware is generally picked for the simulation workload.
 
-Changes to a single molecule's position changes a single element of the
-positions array, and simulated changes to box volume rescale every single
-molecular position. There can be well over 100,000 position changes and 1000
-volume changes in one of my simulations, so reallocating a new position buffer
-each time would be a bad idea.
+Another point against runtimes is that amount of memory required to run these
+simulations is known once they begin: you can load the relevant molecular
+positions and parameters into an array at the outset and make in-place changes
+during the simulation. Perhaps you'll want a data structure to populate
+simulation results and statistics, but because the number of simulation cycles
+is fixed at the start, this too can be allocated ahead of time. While garbage
+collection is helpful for interactive programs that cannot predict how much
+memory they will need, GC comes with few upsides for molecular simulations.
+Owing to their age, Fortran is a pretty common language for Monte
+Carlo chemical simulations, and heap allocation wasn't even possible in the
+language until 1991.
 
 This isn't the 'proper' functional programming way to do it, but for performance
 reasons I went with the approach below to prevent heap allocations in the
-simulation loop: 
+simulation loop. During successful translational moves one element of the
+molecular positions array is changed, and when a volume move succeeds every single
+molecular position is rescaled. There can be well over 100,000 position changes
+and 1000 volume changes in a given simulation, so reallocating a new position
+arrays for each successful move would require a lot of heap allocations.
+
 
 ```fsharp
     member this.monteCarloLoop(positions: Positions) =
@@ -180,39 +191,33 @@ simulation loop:
             // Main simulation loop
 ```
 
-`SimulationStatistics` allocates a `[| for _ in 1..cycles ->
-0.0<nm> |]` during instantiation for `boxLengthTimeseries`, meaning updates to
-the time series represent mutable state stored in `stats`. The
-`VolumeMovePositionBuffer` is populated when an attempt is made to change the
-simulation box volume. If the attempt is successful and the volume does change,
-the mutable `energyPositions.Positions` is overwritten with the new positions
-after the volume change. Calculating `energyPositions.Energy` ahead of time is
-also helpful. If the first attempt to move a molecule or change the volume
-fails we shouldn't recalculate the energy because we already know what it is.
-But every time a move is successful we save the energy we calculated when making
-the successful attempt into `energyPositions.Energy`. This means the energy of a
-configuration is never recalculated if we already know it.
+`SimulationStatistics.boxLengthTimeseries` is instantiated as `[| for _ in
+1..cycles -> 0.0<nm> |]`, so updates to the time series represent mutable state
+stored in `stats`. The `VolumeMovePositionBuffer` is populated during volume
+move attempts; if the attempt is successful the mutable
+`energyPositions.Positions` is overwritten with the new, rescaled positions.
+Calculating `energyPositions.Energy` ahead of time is also helpful. If the first
+Monte Carlo move fails we shouldn't recalculate the energy because we already
+know what it is. But every time a move is successful we save the energy we
+calculated into `energyPositions.Energy` for future use.
 
-While I'm emphasising performance in this simulation, the program runs multiple
-simulations where each has its own thread rather than trying to run a single
-simulation across multiple threads, and this has to do with random number
-generator seed. When new molecule positions or simulation box volumes are
-attempted, we accept move if _r_ < _e_<sup>b</sup> for random _r_ and _b_ that
-depends on if a translation or volume move is being attempted. As a result, any
-Monte Carlo simulation results to be averaged across multiple simulations with
-different random seeds, so `NptSimulation` requires a `randomSeed` parameter.
+The program runs multiple single-threaded simulations simultaneously rather than
+trying to run a single simulation across multiple threads, and this is because
+of the nature of random numbers. While _b_ is calculated differently for
+translational and volume moves, as explained in the last section the randomly
+generated _r_ must be less than _e_<sup>b</sup> for a move to succeed. As a
+result, the random number sequence itself impacts the simulation, so Monte Carlo
+results need to be averaged across replications with different random number seeds.
 Given that a single simulation isn't very useful on its own and that confidence
-intervals decrease with more simulation replicas across different random seed
-values there isn't that much to gain.[^sequential]
+intervals decrease with additional replicas, there isn't that much to gain from running a single simulation across multiple threads.[^sequential]
 
 Because I hadn't done scientific computing in F# before I didn't really have a
 reason to use F# units of measure. When I was learning the language I was a
-little sceptical about units of measure in the language because they're a lot
-more concrete than nearly anything else you think of when you think about
-languages. When first writing the translational move logic I orignally wrote
-`wrongUnits` and tried to use it as a `float<nm>`. But because
-`existingDimension` and `sc.CutoffRadius` are both `float<nm>`, the compiler
-caught my mistake.
+little put off by units of measure because they're a lot more concrete than
+nearly anything else you think of when you think about languages. When first
+writing the translational move logic I wrote `wrongUnits` and tried to use it as
+a `float<nm>`. But because `existingDimension` and `sc.CutoffRadius` are both
+`float<nm>`, the compiler caught my mistake.
 
 ```
 let wrongUnits = existingDimension * (rand - 0.5) * sc.CutoffRadius
@@ -221,19 +226,17 @@ let correct = existingDimension + (rand - 0.5) * sc.CutoffRadius
 
 I'm now much more sold on this being a language level feature, because baking
 this into a `type LengthNm = { Length: float }` would require dedicated
-`LengthNm` functions instead of using anything that already accepts `float`. For
-example, the assignment `let d = abs d % boxLength` uses both standard library
-`abs` and the `float<nm>` unit of measure in `boxLength` and this is a lot less
-annoying than having to write some generic `abs'<'a>`, lose typing gauntness,
-or both. 
+`LengthNm` functions instead of using anything that already uses `float`: the
+assignment `let d = abs d % boxLength` uses both standard library `abs` and the
+`float<nm>` unit of measure in `boxLength` and this is a lot less annoying than
+having to write some generic `abs'<'a>`, using looser gauntness, or both. 
 
-Something that is way harder to replace with a hand-rolled unit of measure
-system are statements like `let beta = 1.0 / (kB * sc.Temperature)` because the
-units of the denominator are _eV_, and the compiler is unfazed by `val beta:
-float</eV>`. There are a couple of places where I need to write `a * a * a`
-rather than `a ** 3` because `**` does not preserve units. But working around
-parts of the language that don't handle units of measure well is a small price
-to pay.
+Something much harder to replace with hand-rolled units of measure are
+statements like `let beta = 1.0 / (kB * sc.Temperature)` because the units of
+the denominator are _eV_, and the compiler is unfazed by `val beta: float</eV>`.
+There are a couple of places where I need to write `a * a * a` rather than `a **
+3` because `**` does not preserve units, but now that I'm writing about this
+this I might be able to fix this with a generic unit of measure.
 
 I didn't want performance to be an afterthought or something that I only
 addressed after the fact, so I used `BenchmarkDotNet` and the free trial of
@@ -271,7 +274,7 @@ let translate (existingDimension: float<nm>) (rand: float) =
     //...
 ```
 
-The Rider IL decompiler showed the following for that function; the
+The Rider Intermediate Language decompiler showed the following for that function; the
 `naiveTranslation` call was allocating on the heap as an `FSharpFunc<'T, 'U>`:
 
 ```csharp
@@ -285,77 +288,34 @@ The Rider IL decompiler showed the following for that function; the
       //...
 ```
 
-After unnesting `naiveTranslation` in `aabd171` the sawtooth heap pattern was replaced with a more stable 1.5MB generation 0, the remaining heap allocations were .NET internal things.
+After re-writing the closure in `naiveTranslation` to be a new function on the
+same level as `translate` the sawtooth heap pattern was replaced with a more
+stable 1.5MB in generation 0 by the end of the simulation; the remaining heap
+allocations seemed like they were allocated by the .NET runtime and so weren't
+avoidable. Surprisingly BenchmarkDotNet did not show a meaningful performance
+difference between `334a06b` and `aabd171`. Given that the program carried out
+less than 64 MB of heap allocations per minute that is nothing that the CLR GC
+can't handle, and it is possible a longer benchmark job would have showed a
+larger difference if it hit a GC pause. 
+
+## Future work
+
+I'm not sure how much work I will do after this article is published, but I
+should actually replicate Argon's thermodynamic properties before making any
+other changes. I think my issue is that I am not adjusting the maximum
+translation and volume move based off of move success rate; smaller move sizes
+are more likely to succeed but if a move never fails then the simulation isn't
+sampling the possible states aggressively enough.
 
 
-
-> !Note: need to introduce the term 'move' as well as 'translation move' or
-'volume move', editor sould flag this and stop me from publishing before I
-address this note. Also need to cite the lennard jones and periodic boundary condition wikipedians
-
-
-## Remaining outline
-- Power performance
-- Inlined  heap stuff
-
-## Limitations and future work
-- Adjust max vol/tra to fix tweaks
-- Handling different
-- Diferent molecule types, more complicated molecules
-
-But annoyances at handling powers
-
-Tricks to avoid allocations
-
-
-### `334a06b`
-
-Familiar sawtooth with 3 spikes, heap topping out around 8.03 MB each time
-
-```
-| Method         | molecules | cycles | Mean    | Error    | StdDev   | Median  | Allocated |
-|--------------- |---------- |------- |--------:|---------:|---------:|--------:|----------:|
-| MonteCarloLoop | 125       | 1000   | 6.561 s | 0.3183 s | 0.9284 s | 6.079 s | 149.66 KB |
-```
-
-```csharp
-    internal BasicNpt.TranslationMoveOutcome translationalMcMove(
-      int selectedMolIdx,
-      double boxLength,
-      BasicNpt.EnergyPositions energyPositions)
-    {
-      double randX = this.random.NextDouble();
-      double randY = this.random.NextDouble();
-      double randZ = this.random.NextDouble();
-      FSharpFunc<double, FSharpFunc<double, double>> translate = (FSharpFunc<double, FSharpFunc<double, double>>) new BasicNpt.translate@225(this, boxLength);
-      BasicNpt.Position originalMolecule = energyPositions.Positions@[selectedMolIdx];
-      double u0 = energyPositions.Energy@;
-      BasicNpt.Position translatedMolecule = new BasicNpt.Position(FSharpFunc<double, double>.InvokeFast<double>(translate, originalMolecule.X@, randX), FSharpFunc<double, double>.InvokeFast<double>(translate, originalMolecule.Y@, randY), FSharpFunc<double, double>.InvokeFast<double>(translate, originalMolecule.Z@, randZ));
-      energyPositions.Positions@[selectedMolIdx] = translatedMolecule;
-      double num = this.energy(boxLength, energyPositions.Positions@);
-      if (this.random.NextDouble() < Math.Exp(-1.0 * (num - u0) / (BasicNpt.kB * this.sc.Temperature@)))
-      {
-        energyPositions.Energy = num;
-        return BasicNpt.TranslationMoveOutcome.get_Accepted();
-      }
-      energyPositions.Positions@[selectedMolIdx] = originalMolecule;
-      return BasicNpt.TranslationMoveOutcome.get_Rejected();
-    }
-```
-
-### `aabd171`
-
-1.73 MB heap, never any generation 0 -> 1
-
-- Recomputing these in the morning, I am not sure that the recompile is actually
-  taking so doing that explicitly may help
-
-```
-| Method         | molecules | cycles | Mean    | Error    | StdDev   | Median  | Allocated |
-|--------------- |---------- |------- |--------:|---------:|---------:|--------:|----------:|
-| MonteCarloLoop | 125       | 1000   | 6.515 s | 0.3170 s | 0.9246 s | 6.086 s | 149.66 KB |
-
-```
+As compared to Monte Carlo chemical simulations used in real
+research, this is a toy example.
+[Real](https://github.com/SiepmannGroup/MCCCS-MN_v25.1) simulation programs have
+to deal with more complicated potentials than Lennard-Jones, multiple
+molecule types, and many other complications. They also allow for continuing a
+simulation after it has stopped by saving molecular positions and simulations
+statistics in files, which might be worth implementing to prevent avoidable
+simulation re-runs during development.
 
 
 
@@ -364,19 +324,20 @@ Familiar sawtooth with 3 spikes, heap topping out around 8.03 MB each time
 1) Daan Frenkel and Berend Smit. 2002. Understanding Molecular Simulation: From
   Algorithms to Applications (2nd ed.). Academic Press, San Diego, CA.
 
-2) M\. Scott Shell. 2019. ChE 210D: Principles of Moduern Molecular Simulation
-  Methods. Course website, Department of Chemical Engineering, University of
-  California, Santa Barbara
+2) Grimlock. 2007. File:Limiteperiodicite.svg (Scheme of periodic tiles for space). (August 5, 2007). Wikimedia Commons. Periodic boundary condition diagram adapted from this.
 
-3) Nicholas Metropolis, Arianna W\. Rosenbluth, Marshall N\. Rosenbluth, Augusta
+3) John Reid. 1992. The advantages of Fortran 90. Computing 48, 3–4 (Sept. 1992), 219–238.
+
+4) M\. Scott Shell. 2019. ChE 210D: Principles of Moduern Molecular Simulation
+  Methods. Course website, Department of Chemical Engineering, University of
+  California, Santa Barbara.
+
+5) Nicholas Metropolis, Arianna W\. Rosenbluth, Marshall N\. Rosenbluth, Augusta
 H\. Teller, and Edward Teller. 1953. Equation of State Calculations by Fast
 Computing Machines. The Journal of Chemical Physics 21, 6 (June 1953),
 1087–1092\.
 
-4) John Reid. 1992. The advantages of Fortran 90. Computing 48, 3–4 (Sept. 1992), 219–238.
-
-# Scratch
-
+6) TimeStep89. 2020. File:Graph of Lennard-Jones potential.png (Graph of the Lennard-Jones potential: interaction energy as a function of the particle distance). Lennard-Jones potential diagram adapted from here.
 
 
 [^chem-4501]: This course, CHEM 4501, was offered on Coursera and the excellent
@@ -397,10 +358,9 @@ Computing Machines. The Journal of Chemical Physics 21, 6 (June 1953),
 
 [^teller]: The 'Edward Teller' cited in the author's list is [_that_](https://en.wikipedia.org/wiki/Edward_Teller) Edward Teller\.
 
-[^volume-moves]: In the last section I only described how movement of molecules
-    is evaluated and didn't explain how volume moves work, they follow an
-    analogous path. Shell's course website or _Understanding Molecular
-    Simulation_ both explain this topic quite well.
+[^volume-moves]: The simulation program shows that volume moves have a few more
+    moving parts than translational moves; Shell's course website and
+    _Understanding Molecular Simulation_ both explain this topic quite well.
 
 [^sequential]: It is also worth noting that the energy needs to be evaluated at
     each step of the simulation, so parallelisation can't be used to run the
