@@ -16,7 +16,7 @@ computational thermodynamics [research
 laboratory](https://siepmann.chem.umn.edu/) in April of 2018.
 
 I knew very little about computing before joining the lab, and it was something
-of a 'baby bird pushed out of the nest' experience. My first text editor was
+of a "baby bird pushed out of the nest" experience. My first text editor was
 Vim, the main simulation program would segfault if you gave it a bad
 configuration, and I burned a lot of simulation time with amateur shell
 scripting mistakes. But the computing part of the experience had a pretty tight
@@ -139,7 +139,7 @@ compare the average simulation volume against the very reliable experimental
 data we have for Argon gas. The program isn't yet able to reproduce the
 experimental data but I don't think it is far off.
 
-## Software commentary
+## Software Commentary
 
 With the science out of the way, let's turn our attention to the software
 engineering. F# isn't a natural choice for Monte Carlo chemical simulations
@@ -318,7 +318,7 @@ BenchmarkDotNet did not show a meaningful performance difference between
 of heap allocations per minute in `334a06b` was paltry for the CLR GC, and a
 longer benchmark job would have showed actual differences due to GC pauses.
 
-## Future work
+## Future Work
 
 I'm not sure how more much work I will do on the simulation after I publish this
 article, but I should actually replicate Argon's thermodynamic properties before
@@ -328,8 +328,8 @@ rate; smaller move sizes are more likely to succeed but if a move never fails
 then the simulation isn't sampling the possible states aggressively enough.
 
 As compared to Monte Carlo chemical simulations used in research, this is a toy
-model. [Real](https://github.com/SiepmannGroup/MCCCS-MN_v25.1) simulation
-programs have to deal with more complicated potentials than Lennard-Jones,
+model. [Real simulation programs](https://github.com/SiepmannGroup/MCCCS-MN_v25.1) have to deal 
+with more complicated potentials than Lennard-Jones,
 multiple molecule types, and many other complications. They also allow for
 continuing a simulation after it has stopped by saving molecular positions and
 simulations statistics in files, which might be worth implementing to prevent
