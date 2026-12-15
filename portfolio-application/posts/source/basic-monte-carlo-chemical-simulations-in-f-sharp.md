@@ -320,12 +320,12 @@ longer benchmark job would have showed actual differences due to GC pauses.
 
 ## Future work
 
-I'm not sure how much work I will do after this article is published, but I
-should actually replicate Argon's thermodynamic properties before making any
-other changes. I think my issue is that I am not adjusting the maximum
-translation and volume move based off of move success rate; smaller move sizes
-are more likely to succeed but if a move never fails then the simulation isn't
-sampling the possible states aggressively enough.
+I'm not sure how more much work I will do on the simulation after I publish this
+article, but I should actually replicate Argon's thermodynamic properties before
+making any other substantial changes. I think my issue is that I am not
+adjusting the maximum translation and volume move size based off of move success
+rate; smaller move sizes are more likely to succeed but if a move never fails
+then the simulation isn't sampling the possible states aggressively enough.
 
 As compared to Monte Carlo chemical simulations used in research, this is a toy
 model. [Real](https://github.com/SiepmannGroup/MCCCS-MN_v25.1) simulation
