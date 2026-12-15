@@ -1,0 +1,715 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="403.2pt" viewBox="0 0 648 403.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 403.2 
+L 648 403.2 
+L 648 0 
+L 0 0 
+z
+" style="fill: #1e1e2e"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 72.82 328.92 
+L 626.22 328.92 
+L 626.22 17.28 
+L 72.82 17.28 
+z
+" style="fill: #1e1e2e"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 72.82 235.428 
+L 626.22 235.428 
+" clip-path="url(#p8b5f1b13ef)" style="fill: none; stroke-dasharray: 15,10; stroke-dashoffset: 0; stroke: #585b70; stroke-width: 2.5"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_2">
+      <defs>
+       <path id="m851ceff281" d="M 0 0 
+L 0 -6 
+" style="stroke: #bac2de; stroke-width: 1.2"/>
+      </defs>
+      <g>
+       <use xlink:href="#m851ceff281" x="72.82" y="328.92" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="line2d_3">
+      <defs>
+       <path id="m05bcd68387" d="M 0 0 
+L 0 6 
+" style="stroke: #bac2de; stroke-width: 1.2"/>
+      </defs>
+      <g>
+       <use xlink:href="#m05bcd68387" x="72.82" y="17.28" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <!-- 0 -->
+      <g style="fill: #bac2de" transform="translate(68.28625 353.32) scale(0.16 -0.16)">
+       <defs>
+        <path id="FamiljenGrotesk-Regular-196" d="M 1813 -75 
+Q 1024 -75 640 496 
+Q 256 1067 256 2080 
+Q 256 3093 640 3664 
+Q 1024 4235 1813 4235 
+Q 2608 4235 2989 3664 
+Q 3371 3093 3371 2080 
+Q 3371 1067 2989 496 
+Q 2608 -75 1813 -75 
+z
+M 1813 405 
+Q 2320 405 2546 824 
+Q 2773 1243 2773 2080 
+Q 2773 2917 2546 3336 
+Q 2320 3755 1813 3755 
+Q 1312 3755 1082 3336 
+Q 853 2917 853 2080 
+Q 853 1243 1082 824 
+Q 1312 405 1813 405 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#FamiljenGrotesk-Regular-196"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m851ceff281" x="211.17" y="328.92" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m05bcd68387" x="211.17" y="17.28" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <!-- 1 -->
+      <g style="fill: #bac2de" transform="translate(206.63625 353.32) scale(0.16 -0.16)">
+       <defs>
+        <path id="FamiljenGrotesk-Regular-197" d="M 565 0 
+L 565 459 
+L 1557 459 
+L 1557 2933 
+L 640 2933 
+L 640 3349 
+L 917 3360 
+Q 1120 3371 1274 3421 
+Q 1429 3472 1533 3640 
+Q 1637 3808 1696 4160 
+L 2133 4160 
+L 2133 459 
+L 3061 459 
+L 3061 0 
+L 565 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#FamiljenGrotesk-Regular-197"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m851ceff281" x="349.52" y="328.92" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m05bcd68387" x="349.52" y="17.28" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <!-- 2 -->
+      <g style="fill: #bac2de" transform="translate(344.98625 353.32) scale(0.16 -0.16)">
+       <defs>
+        <path id="FamiljenGrotesk-Regular-198" d="M 427 0 
+L 427 533 
+Q 891 901 1192 1152 
+Q 1494 1403 1723 1621 
+Q 2139 2021 2333 2338 
+Q 2528 2656 2528 3003 
+Q 2528 3349 2336 3562 
+Q 2144 3776 1766 3776 
+Q 1350 3776 1158 3517 
+Q 966 3259 966 2880 
+L 427 2880 
+Q 427 3269 584 3576 
+Q 742 3883 1048 4059 
+Q 1355 4235 1792 4235 
+Q 2390 4235 2747 3920 
+Q 3104 3605 3104 3067 
+Q 3104 2565 2824 2136 
+Q 2544 1707 2112 1312 
+Q 1947 1157 1709 976 
+Q 1472 795 1158 608 
+L 1158 501 
+L 3200 501 
+L 3200 0 
+L 427 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#FamiljenGrotesk-Regular-198"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m851ceff281" x="487.87" y="328.92" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m05bcd68387" x="487.87" y="17.28" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <!-- 3 -->
+      <g style="fill: #bac2de" transform="translate(483.33625 353.32) scale(0.16 -0.16)">
+       <defs>
+        <path id="FamiljenGrotesk-Regular-199" d="M 1835 -69 
+Q 1446 -69 1166 56 
+Q 886 181 704 384 
+Q 523 587 432 821 
+Q 342 1056 331 1280 
+L 907 1280 
+Q 950 907 1200 659 
+Q 1451 411 1872 411 
+Q 2283 411 2485 643 
+Q 2688 875 2688 1216 
+Q 2688 1632 2400 1872 
+Q 2112 2112 1600 2112 
+L 1451 2112 
+L 1451 2592 
+L 2011 3200 
+Q 2107 3307 2192 3387 
+Q 2278 3467 2379 3552 
+L 2379 3680 
+L 555 3680 
+L 555 4160 
+L 3104 4160 
+L 3104 3648 
+L 2091 2613 
+L 2091 2485 
+Q 2694 2373 2979 2053 
+Q 3264 1733 3264 1253 
+Q 3264 864 3088 565 
+Q 2912 267 2592 99 
+Q 2272 -69 1835 -69 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#FamiljenGrotesk-Regular-199"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m851ceff281" x="626.22" y="328.92" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m05bcd68387" x="626.22" y="17.28" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <!-- 4 -->
+      <g style="fill: #bac2de" transform="translate(621.68625 353.32) scale(0.16 -0.16)">
+       <defs>
+        <path id="FamiljenGrotesk-Regular-19a" d="M 288 1040 
+L 288 1600 
+L 2027 4160 
+L 2667 4160 
+L 2667 4128 
+L 1307 2128 
+Q 1227 2011 1131 1891 
+Q 1035 1771 918 1648 
+L 918 1520 
+L 3339 1520 
+L 3339 1040 
+L 288 1040 
+z
+M 2176 0 
+L 2176 1280 
+L 2182 1280 
+L 2182 2240 
+L 2726 2240 
+L 2726 1280 
+L 2731 1280 
+L 2731 0 
+L 2176 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#FamiljenGrotesk-Regular-19a"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_6">
+     <!-- $r\,/\,\sigma$ -->
+     <g style="fill: #bac2de" transform="translate(334.22 381.42) scale(0.2 -0.2)">
+      <defs>
+       <path id="FamiljenGrotesk-Italic-154" d="M 192 0 
+L 597 2432 
+Q 640 2672 666 2888 
+Q 693 3104 693 3200 
+L 1195 3200 
+Q 1195 3099 1184 2963 
+Q 1173 2827 1141 2656 
+L 1269 2656 
+Q 1344 2832 1445 2962 
+Q 1547 3093 1709 3162 
+Q 1872 3232 2123 3232 
+L 2245 3232 
+L 2155 2688 
+L 2005 2688 
+Q 1760 2688 1562 2570 
+Q 1365 2453 1226 2186 
+Q 1088 1920 1013 1472 
+L 768 0 
+L 192 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="FamiljenGrotesk-Regular-1f8" d="M 117 -533 
+L 117 -501 
+L 1643 4267 
+L 2123 4267 
+L 2123 4235 
+L 597 -533 
+L 117 -533 
+z
+" transform="scale(0.015625)"/>
+       <path id="Cmmi10-15" d="M 1197 -72 
+Q 913 -72 692 64 
+Q 472 200 351 431 
+Q 231 663 231 941 
+Q 231 1238 365 1566 
+Q 500 1894 733 2166 
+Q 966 2438 1259 2598 
+Q 1553 2759 1863 2759 
+L 3475 2759 
+Q 3541 2759 3587 2715 
+Q 3634 2672 3634 2597 
+Q 3634 2503 3567 2433 
+Q 3500 2363 3406 2363 
+L 2625 2363 
+Q 2809 2088 2809 1697 
+Q 2809 1375 2684 1062 
+Q 2559 750 2337 492 
+Q 2116 234 1820 81 
+Q 1525 -72 1197 -72 
+z
+M 1203 97 
+Q 1553 97 1823 370 
+Q 2094 644 2237 1039 
+Q 2381 1434 2381 1772 
+Q 2381 2047 2229 2205 
+Q 2078 2363 1806 2363 
+Q 1434 2363 1173 2113 
+Q 913 1863 783 1484 
+Q 653 1106 653 756 
+Q 653 481 798 289 
+Q 944 97 1203 97 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#FamiljenGrotesk-Italic-154" transform="translate(0 0.328125)"/>
+      <use xlink:href="#FamiljenGrotesk-Regular-1f8" transform="translate(46.666885 0.328125)"/>
+      <use xlink:href="#Cmmi10-15" transform="translate(95.000442 0.328125)"/>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_12">
+      <defs>
+       <path id="m39cd7bc432" d="M 0 0 
+L 6 0 
+" style="stroke: #bac2de; stroke-width: 1.2"/>
+      </defs>
+      <g>
+       <use xlink:href="#m39cd7bc432" x="72.82" y="297.756" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="line2d_13">
+      <defs>
+       <path id="m7efd2f0100" d="M 0 0 
+L -6 0 
+" style="stroke: #bac2de; stroke-width: 1.2"/>
+      </defs>
+      <g>
+       <use xlink:href="#m7efd2f0100" x="626.22" y="297.756" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <!-- −1 -->
+      <g style="fill: #bac2de" transform="translate(46.685 305.956) scale(0.16 -0.16)">
+       <defs>
+        <path id="FamiljenGrotesk-Regular-252" d="M 213 1835 
+L 213 2325 
+L 3413 2325 
+L 3413 1835 
+L 213 1835 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#FamiljenGrotesk-Regular-252"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-197" transform="translate(56.671875 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m39cd7bc432" x="72.82" y="235.428" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m7efd2f0100" x="626.22" y="235.428" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <!-- 0 -->
+      <g style="fill: #bac2de" transform="translate(55.7525 243.628) scale(0.16 -0.16)">
+       <use xlink:href="#FamiljenGrotesk-Regular-196"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m39cd7bc432" x="72.82" y="173.1" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m7efd2f0100" x="626.22" y="173.1" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <!-- 1 -->
+      <g style="fill: #bac2de" transform="translate(55.7525 181.3) scale(0.16 -0.16)">
+       <use xlink:href="#FamiljenGrotesk-Regular-197"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m39cd7bc432" x="72.82" y="110.772" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m7efd2f0100" x="626.22" y="110.772" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <!-- 2 -->
+      <g style="fill: #bac2de" transform="translate(55.7525 118.972) scale(0.16 -0.16)">
+       <use xlink:href="#FamiljenGrotesk-Regular-198"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m39cd7bc432" x="72.82" y="48.444" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#m7efd2f0100" x="626.22" y="48.444" style="fill: #bac2de; stroke: #bac2de; stroke-width: 1.2"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <!-- 3 -->
+      <g style="fill: #bac2de" transform="translate(55.7525 56.644) scale(0.16 -0.16)">
+       <use xlink:href="#FamiljenGrotesk-Regular-199"/>
+      </g>
+     </g>
+    </g>
+    <g id="text_12">
+     <!-- $V_\mathrm{LJ}\,/\,\varepsilon$ -->
+     <g style="fill: #bac2de" transform="translate(37.885 195.3) rotate(-90) scale(0.2 -0.2)">
+      <defs>
+       <path id="FamiljenGrotesk-Italic-b4" d="M 1099 0 
+L 512 4128 
+L 512 4160 
+L 1120 4160 
+L 1627 512 
+L 1755 512 
+L 3467 4160 
+L 4075 4160 
+L 4075 4128 
+L 2101 0 
+L 1099 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="FamiljenGrotesk-Regular-5a" d="M 480 0 
+L 480 4160 
+L 1077 4160 
+L 1077 501 
+L 3040 501 
+L 3040 0 
+L 480 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="FamiljenGrotesk-Regular-56" d="M 43 -800 
+L 43 -768 
+Q 171 -592 280 -394 
+Q 389 -197 456 80 
+Q 523 357 523 768 
+L 523 4160 
+L 1120 4160 
+L 1120 768 
+Q 1120 325 1061 37 
+Q 1003 -251 909 -445 
+Q 816 -640 709 -800 
+L 43 -800 
+z
+" transform="scale(0.015625)"/>
+       <path id="Cmmi10-14" d="M 172 666 
+Q 172 841 248 1006 
+Q 325 1172 448 1303 
+Q 572 1434 738 1538 
+Q 494 1706 494 1972 
+Q 494 2256 731 2470 
+Q 969 2684 1312 2792 
+Q 1656 2900 1931 2900 
+Q 2047 2900 2242 2848 
+Q 2438 2797 2584 2712 
+Q 2731 2628 2731 2528 
+Q 2731 2453 2673 2395 
+Q 2616 2338 2547 2338 
+Q 2519 2338 2405 2405 
+Q 2291 2472 2162 2525 
+Q 2034 2578 1881 2578 
+Q 1650 2578 1373 2523 
+Q 1097 2469 887 2333 
+Q 678 2197 678 1978 
+Q 678 1769 916 1625 
+Q 1184 1747 1466 1747 
+Q 1966 1747 1966 1569 
+Q 1966 1428 1795 1389 
+Q 1625 1350 1403 1350 
+Q 1103 1350 909 1441 
+Q 697 1328 531 1125 
+Q 366 922 366 703 
+Q 366 497 505 381 
+Q 644 266 847 222 
+Q 1050 178 1253 178 
+Q 1606 178 1878 254 
+Q 2150 331 2272 575 
+Q 2291 616 2344 616 
+Q 2413 594 2413 531 
+Q 2413 525 2394 469 
+Q 2291 266 2102 128 
+Q 1913 -9 1680 -75 
+Q 1447 -141 1203 -141 
+Q 806 -141 489 71 
+Q 172 284 172 666 
+z
+M 1159 1538 
+Q 1272 1516 1416 1516 
+Q 1697 1516 1766 1556 
+Q 1678 1581 1459 1581 
+Q 1300 1581 1159 1538 
+z
+" transform="scale(0.015625)"/>
+      </defs>
+      <use xlink:href="#FamiljenGrotesk-Italic-b4" transform="translate(0 0.328125)"/>
+      <use xlink:href="#FamiljenGrotesk-Regular-5a" transform="translate(58.333282 -14.671875) scale(0.7)"/>
+      <use xlink:href="#FamiljenGrotesk-Regular-56" transform="translate(93.33325 -14.671875) scale(0.7)"/>
+      <use xlink:href="#FamiljenGrotesk-Regular-1f8" transform="translate(126.666816 0.328125)"/>
+      <use xlink:href="#Cmmi10-14" transform="translate(175.000373 0.328125)"/>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_22">
+    <path d="M 200.81765 -1 
+L 202.055095 45.847937 
+L 203.342394 87.522387 
+L 204.629692 123.019286 
+L 205.916991 153.208325 
+L 207.20429 178.834946 
+L 208.491588 200.538717 
+L 209.778887 218.868876 
+L 211.066186 234.297501 
+L 212.353484 247.230679 
+L 213.640783 258.017997 
+L 214.928082 266.960614 
+L 216.21538 274.318136 
+L 217.502679 280.314478 
+L 218.789977 285.14287 
+L 219.862726 288.395409 
+L 220.935475 291.037458 
+L 222.008224 293.143673 
+L 223.080973 294.780148 
+L 224.153722 296.005412 
+L 225.226471 296.871291 
+L 226.29922 297.42368 
+L 227.371968 297.703219 
+L 228.444717 297.745891 
+L 229.517466 297.58355 
+L 230.804765 297.157584 
+L 232.306613 296.395107 
+L 234.023012 295.243383 
+L 235.953959 293.674868 
+L 238.528557 291.268861 
+L 242.175903 287.504007 
+L 253.976141 275.07897 
+L 258.267136 271.000496 
+L 262.129032 267.624296 
+L 265.990928 264.535221 
+L 269.852824 261.727205 
+L 273.71472 259.186355 
+L 277.791166 256.774176 
+L 281.867611 254.616056 
+L 286.158607 252.592612 
+L 290.664152 250.713119 
+L 295.384247 248.982297 
+L 300.533442 247.336962 
+L 305.897186 245.855871 
+L 311.69003 244.484003 
+L 318.126523 243.193278 
+L 325.206666 242.008726 
+L 332.930458 240.945275 
+L 341.726998 239.966112 
+L 351.596288 239.096986 
+L 362.967426 238.323817 
+L 376.269512 237.647122 
+L 392.360745 237.059512 
+L 412.313874 236.564666 
+L 437.845298 236.16487 
+L 472.816911 235.854122 
+L 524.952506 235.632488 
+L 616.35071 235.495788 
+L 626.22 235.488852 
+L 626.22 235.488852 
+" clip-path="url(#p8b5f1b13ef)" style="fill: none; stroke: #f2cdcd; stroke-width: 2.5; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_23">
+    <path d="M 228.112624 328.92 
+L 228.112624 297.756 
+" clip-path="url(#p8b5f1b13ef)" style="fill: none; stroke-dasharray: 2.5,4.125; stroke-dashoffset: 0; stroke: #585b70; stroke-width: 2.5"/>
+   </g>
+   <g id="line2d_24">
+    <path d="M 72.82 297.756 
+L 228.112624 297.756 
+" clip-path="url(#p8b5f1b13ef)" style="fill: none; stroke-dasharray: 2.5,4.125; stroke-dashoffset: 0; stroke: #585b70; stroke-width: 2.5"/>
+   </g>
+   <g id="line2d_25">
+    <defs>
+     <path id="med4f506cd5" d="M 0 3.5 
+C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
+C 3.131218 1.81853 3.5 0.928211 3.5 0 
+C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
+C 1.81853 -3.131218 0.928211 -3.5 0 -3.5 
+C -0.928211 -3.5 -1.81853 -3.131218 -2.474874 -2.474874 
+C -3.131218 -1.81853 -3.5 -0.928211 -3.5 0 
+C -3.5 0.928211 -3.131218 1.81853 -2.474874 2.474874 
+C -1.81853 3.131218 -0.928211 3.5 0 3.5 
+z
+" style="stroke: #f2cdcd"/>
+    </defs>
+    <g clip-path="url(#p8b5f1b13ef)">
+     <use xlink:href="#med4f506cd5" x="228.112624" y="297.756" style="fill: #f2cdcd; stroke: #f2cdcd"/>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 72.82 328.92 
+L 72.82 17.28 
+" style="fill: none; stroke: #bac2de; stroke-width: 1.2; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 626.22 328.92 
+L 626.22 17.28 
+" style="fill: none; stroke: #bac2de; stroke-width: 1.2; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 72.82 328.92 
+L 626.22 328.92 
+" style="fill: none; stroke: #bac2de; stroke-width: 1.2; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 72.82 17.28 
+L 626.22 17.28 
+" style="fill: none; stroke: #bac2de; stroke-width: 1.2; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_13">
+    <!-- $r_\mathrm{m}$ -->
+    <g style="fill: #bac2de" transform="translate(236.112624 318.87) scale(0.18 -0.18)">
+     <defs>
+      <path id="FamiljenGrotesk-Regular-12a" d="M 459 0 
+L 459 3200 
+L 971 3200 
+L 971 2715 
+L 1099 2715 
+Q 1173 2987 1384 3133 
+Q 1595 3280 1920 3280 
+Q 2267 3280 2485 3128 
+Q 2704 2976 2805 2715 
+L 2933 2715 
+Q 3024 2987 3245 3133 
+Q 3467 3280 3808 3280 
+Q 4336 3280 4573 2936 
+Q 4811 2592 4811 2053 
+L 4811 0 
+L 4235 0 
+L 4235 1931 
+Q 4235 2347 4101 2568 
+Q 3968 2789 3675 2789 
+Q 3317 2789 3120 2482 
+Q 2923 2176 2923 1723 
+L 2923 0 
+L 2347 0 
+L 2347 1931 
+Q 2347 2347 2213 2568 
+Q 2080 2789 1787 2789 
+Q 1429 2789 1232 2482 
+Q 1035 2176 1035 1723 
+L 1035 0 
+L 459 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#FamiljenGrotesk-Italic-154" transform="translate(0 0.5)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-12a" transform="translate(33.333298 -14.5) scale(0.7)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8b5f1b13ef">
+   <rect x="72.82" y="17.28" width="553.4" height="311.64"/>
+  </clipPath>
+ </defs>
+</svg>
