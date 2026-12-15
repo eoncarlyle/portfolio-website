@@ -245,37 +245,53 @@ called at least a hundred times when evaluating a single Monte Carlo move, small
 changes to its performance can have a large impact. This method evaluates the
 _V_<sub>LJ</sub> from the equation in the theory section, so it needs to
 calculate both (_σ_/_r_)<sup>12</sup> and (_σ_/_r_)<sup>6</sup>. Originally I
-was doing this in the straightforward way, but then I made a slight change in
-`82c048d` and re-ran my benchmarks:
+called `pown` twice, but then I made a slight change in `d47e311` and re-ran my
+benchmarks:
 
 ```diff
-// git diff d47e311...82c048d
+//  git show d47e311 Program.fs
  type LJPotentials(ε: float<eV>, σ: float<nm>, rCutoff: float<nm>) =
      interface Potentials with
          member this.Pairwise(r: float<nm>) : float<eV> =
--            let a = pown (σ / r) 6
--            4.0 * ε * (a * a - a)
-+            4.0 * ε * ((pown (σ / r) 12) - (pown (σ / r) 6))
+-            (σ / r) |> fun m -> 4.0 * ε * ((pown m 12) - (pown m 6))
++            let a = pown (σ / r) 6
++            4.0 * ε * (a * a - a)
+//...
 ```
 
-Between those two commits the average operation time went from (9.71 ± 0.016)s to (8.94 ± 0.034)s for a speedup of almost 8%. [^unceartainty] 
+Between those two commits the average operation time went from (9.71 ± 0.016)s
+to (8.94 ± 0.034)s for a speedup of almost 8%. [^unceartainty] Given that
+_a_<sup>12</sup> =_a_<sup>6</sup> * _a_<sup>6</sup> and that multiplication is a
+single system call this isn't that surprising in retrospect.
 
 I thought I was being pretty careful about avoiding heap allocations in the
-simulation look, but profiling with dotMemory showed that my `translate`
+simulation loop, but profiling with dotMemory showed that my `translate`
 function was responsible for several megabytes of heap allocations in short
-simulations that took less than two minutes to run. I saw the familiar
-generation garbage collection sawtooth pattern in heap sizes with generation
-zero topping out around 8 MB. At `334a06b`, `translate` called nested function `naiveTranslation`:
+simulations that took less than two minutes to run. At `334a06b`, `translate`
+called nested function `naiveTranslation` during evaluation:
 
 ```fsharp
 let translate (existingDimension: float<nm>) (rand: float) =
     let naiveTranslation =
         (existingDimension + 2.0 * (rand - 0.5) * sc.MaximumTranslationMovement) % boxLength
-    //...
+
+    if naiveTranslation < 0.0<nm> then
+        boxLength - naiveTranslation
+    else
+        naiveTranslation
+
+let originalMolecule = energyPositions.Positions[selectedMolIdx]
+let u0 = energyPositions.Energy
+
+let translatedMolecule =
+    { X = translate originalMolecule.X randX
+      Y = translate originalMolecule.Y randY
+      Z = translate originalMolecule.Z randZ }
 ```
 
-The Rider Intermediate Language decompiler showed the following for that function; the
-`naiveTranslation` call was allocating on the heap as an `FSharpFunc<'T, 'U>`:
+
+The JetBrains Rider CIL decompiler showed that the `naiveTranslation` call
+required an allocation on the heap for a `FSharpFunc<'T, 'U>` closure:
 
 ```csharp
     internal BasicNpt.TranslationMoveOutcome translationalMcMove(
@@ -285,18 +301,22 @@ The Rider Intermediate Language decompiler showed the following for that functio
     {
       //...
       FSharpFunc<double, FSharpFunc<double, double>> translate = (FSharpFunc<double, FSharpFunc<double, double>>) new BasicNpt.translate@225(this, boxLength);
+      BasicNpt.Position originalMolecule = energyPositions.Positions@[selectedMolIdx];
+      double u0 = energyPositions.Energy@;
+      BasicNpt.Position translatedMolecule = new BasicNpt.Position(
+          FSharpFunc<double, double>.InvokeFast<double>(translate, originalMolecule.X@, randX), 
+          FSharpFunc<double, double>.InvokeFast<double>(translate, originalMolecule.Y@, randY),
+          FSharpFunc<double, double>.InvokeFast<double>(translate, originalMolecule.Z@, randZ));
       //...
 ```
 
-After re-writing the closure in `naiveTranslation` to be a new function on the
-same level as `translate` the sawtooth heap pattern was replaced with a more
-stable 1.5MB in generation 0 by the end of the simulation; the remaining heap
-allocations seemed like they were allocated by the .NET runtime and so weren't
-avoidable. Surprisingly BenchmarkDotNet did not show a meaningful performance
-difference between `334a06b` and `aabd171`. Given that the program carried out
-less than 64 MB of heap allocations per minute that is nothing that the CLR GC
-can't handle, and it is possible a longer benchmark job would have showed a
-larger difference if it hit a GC pause. 
+After re-writing the closure in `naiveTranslation` to be a function on the same
+level as `translate`, the repeated sawtooth heap pattern was replaced with a
+stable 1.5MB in generation zero by the end of the simulation. Surprisingly
+BenchmarkDotNet did not show a meaningful performance difference between
+`334a06b` and the subsequent `aabd171`. Perhapse this is because less than 64 MB
+of heap allocations per minute in `334a06b` was paltry for the CLR GC, and a
+longer benchmark job would have showed actual differences due to GC pauses.
 
 ## Future work
 
@@ -307,15 +327,13 @@ translation and volume move based off of move success rate; smaller move sizes
 are more likely to succeed but if a move never fails then the simulation isn't
 sampling the possible states aggressively enough.
 
-
-As compared to Monte Carlo chemical simulations used in real
-research, this is a toy example.
-[Real](https://github.com/SiepmannGroup/MCCCS-MN_v25.1) simulation programs have
-to deal with more complicated potentials than Lennard-Jones, multiple
-molecule types, and many other complications. They also allow for continuing a
-simulation after it has stopped by saving molecular positions and simulations
-statistics in files, which might be worth implementing to prevent avoidable
-simulation re-runs during development.
+As compared to Monte Carlo chemical simulations used in research, this is a toy
+model. [Real](https://github.com/SiepmannGroup/MCCCS-MN_v25.1) simulation
+programs have to deal with more complicated potentials than Lennard-Jones,
+multiple molecule types, and many other complications. They also allow for
+continuing a simulation after it has stopped by saving molecular positions and
+simulations statistics in files, which might be worth implementing to prevent
+avoidable simulation re-runs during development.
 
 
 
